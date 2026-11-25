@@ -5,17 +5,34 @@ import LoginScreen from './screens/LoginScreen';
 import ProfileSelectScreen from './screens/ProfileSelectScreen';
 import ParentDashboardScreen from './screens/ParentDashboardScreen';
 import RoutineScreen from './screens/RoutineScreen';
+import WellnessScreen from './screens/WellnessScreen';
 import SettingsScreen from './screens/SettingsScreen';
 import MapSafetyScreen from './screens/MapSafetyScreen';
 import TopHeader from './components/ui/TopHeader';
 import BottomNav from './components/ui/BottomNav';
 import KarlaHelpDrawer from './components/ui/KarlaHelpDrawer';
 import ToastContainer from './components/ui/ToastContainer';
+import KarlaEmotionalCheckin from './components/mascot/KarlaEmotionalCheckin';
 import KarlaMascot from './components/mascot/KarlaMascot';
-import { Sparkles, Shield, Heart } from 'lucide-react';
+import { Sparkles, Heart, Leaf } from 'lucide-react';
 
 export const AppContent: React.FC = () => {
-  const { currentScreen, activeTab, role } = useApp();
+  const { currentScreen, activeTab, role, isMapModalOpen, setIsMapModalOpen } = useApp();
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'home':
+        return role === 'parent' ? <ParentDashboardScreen /> : <RoutineScreen />;
+      case 'routine':
+        return <RoutineScreen />;
+      case 'wellness':
+        return <WellnessScreen />;
+      case 'settings':
+        return <SettingsScreen />;
+      default:
+        return <ParentDashboardScreen />;
+    }
+  };
 
   const renderScreen = () => {
     switch (currentScreen) {
@@ -27,17 +44,24 @@ export const AppContent: React.FC = () => {
         return <ProfileSelectScreen />;
       case 'app':
         return (
-          <div className="flex flex-col min-h-screen">
+          <div className="flex flex-col min-h-screen relative">
             <TopHeader />
             <main className="flex-1">
-              {activeTab === 'home' && (
-                role === 'parent' ? <ParentDashboardScreen /> : <RoutineScreen />
-              )}
-              {activeTab === 'routine' && <RoutineScreen />}
-              {activeTab === 'map' && <MapSafetyScreen />}
-              {activeTab === 'settings' && <SettingsScreen />}
+              {renderTabContent()}
             </main>
             <BottomNav />
+
+            {/* Map Modal Overlay */}
+            {isMapModalOpen && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-katch-brown/40 backdrop-blur-xs">
+                <div className="w-full max-w-[430px] h-full sm:h-[880px] bg-katch-cream overflow-y-auto sm:rounded-[36px] shadow-2xl relative">
+                  <MapSafetyScreen onClose={() => setIsMapModalOpen(false)} />
+                </div>
+              </div>
+            )}
+
+            {/* Floating Emotional Check-in with Karla */}
+            <KarlaEmotionalCheckin />
           </div>
         );
       default:
@@ -46,50 +70,51 @@ export const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#E5DFD5] flex items-center justify-center p-0 sm:py-8 sm:px-4">
+    <div className="min-h-screen bg-[#EDE7DD] flex items-center justify-center p-0 sm:py-8 sm:px-4">
       {/* Background Decor Elements for Desktop Presentation */}
       <div className="hidden lg:flex fixed left-10 top-12 flex-col gap-4 max-w-xs select-none pointer-events-none">
-        <div className="flex items-center gap-3 bg-white/70 backdrop-blur-md p-4 rounded-3xl border border-katch-sand shadow-soft">
-          <KarlaMascot variant="welcome" size={54} animate={false} />
+        <div className="flex items-center gap-3 bg-white/80 backdrop-blur-md p-4 rounded-3xl border border-katch-sand shadow-soft">
+          <KarlaMascot variant="explorer" size={54} animate={false} />
           <div>
             <h2 className="text-xl font-black text-katch-brown font-display leading-tight">
-              Katch App
+              Katch &bull; Bem Viver
             </h2>
-            <p className="text-xs font-bold text-katch-gold-hover">
+            <p className="text-xs font-bold text-katch-forest">
               Karla observa, cuida e avisa!
             </p>
           </div>
         </div>
 
-        <div className="bg-white/60 backdrop-blur-md p-4 rounded-3xl border border-katch-sand text-xs text-katch-brown-soft space-y-2">
-          <div className="flex items-center gap-2 font-bold text-katch-brown">
-            <Shield className="w-4 h-4 text-katch-forest shrink-0" />
-            <span>Segurança e Geofencing</span>
+        <div className="bg-white/70 backdrop-blur-md p-5 rounded-3xl border border-katch-sand text-xs text-katch-brown-soft space-y-3 shadow-soft">
+          <div className="flex items-center gap-2 font-black text-katch-brown">
+            <Leaf className="w-4 h-4 text-katch-forest shrink-0" />
+            <span>Desconexão & Bem Viver</span>
           </div>
           <p className="text-[11px] leading-relaxed">
-            Monitoramento de zonas seguras (Escola e Casa) com notificações inteligentes.
+            Atividades ao ar livre para cultivar vínculos familiares e reduzir o tempo de telas.
           </p>
-          <div className="flex items-center gap-2 font-bold text-katch-brown pt-1">
+
+          <div className="flex items-center gap-2 font-black text-katch-brown pt-1">
             <Sparkles className="w-4 h-4 text-katch-gold-hover shrink-0" />
-            <span>Rotina Diária Gamificada</span>
+            <span>Karla Companion Interativa</span>
           </div>
           <p className="text-[11px] leading-relaxed">
-            Gestão interativa com cálculo em tempo real da próxima atividade e progresso.
+            Toque na Karla a qualquer momento para receber dicas carinhosas e check-in emocional.
           </p>
         </div>
       </div>
 
       <div className="hidden lg:flex fixed right-10 bottom-12 flex-col items-end gap-3 max-w-xs select-none pointer-events-none">
-        <div className="bg-white/70 backdrop-blur-md px-4 py-3 rounded-2xl border border-katch-sand shadow-soft flex items-center gap-3">
+        <div className="bg-white/80 backdrop-blur-md px-4 py-3 rounded-2xl border border-katch-sand shadow-soft flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-katch-forest-light flex items-center justify-center text-katch-forest">
             <Heart className="w-4 h-4" />
           </div>
           <div className="text-right">
-            <span className="block text-xs font-extrabold text-katch-brown">
+            <span className="block text-xs font-black text-katch-brown">
               Mascote Karla 🦉
             </span>
-            <span className="text-[10px] text-katch-brown-soft">
-              4 Expressões SVG Exclusivas
+            <span className="text-[10px] font-bold text-katch-forest">
+              Modo Exploradora Ativo
             </span>
           </div>
         </div>

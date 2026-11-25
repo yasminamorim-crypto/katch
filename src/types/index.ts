@@ -1,7 +1,7 @@
 export type UserRole = 'parent' | 'child';
 
 export type ScreenType = 'welcome' | 'login' | 'profile_select' | 'app';
-export type AppTab = 'home' | 'routine' | 'map' | 'settings';
+export type AppTab = 'home' | 'routine' | 'wellness' | 'settings';
 
 export interface User {
   id: string;
@@ -30,10 +30,40 @@ export interface RoutineTask {
   childId: string;
   time: string; // HH:mm format
   title: string;
-  category: 'wake' | 'meal' | 'school' | 'study' | 'play' | 'sleep' | 'other';
+  category: 'wake' | 'meal' | 'school' | 'study' | 'play' | 'sleep' | 'nature' | 'other';
   completed: boolean;
   completedAt?: string;
   iconName?: string;
+  isNatureActivity?: boolean;
+  natureActivityId?: string;
+}
+
+export interface NatureActivity {
+  id: string;
+  title: string;
+  category: 'horta' | 'parques' | 'calma';
+  duration: string; // ex: "45 min"
+  disconnectLevel: string; // ex: "100% Off-line"
+  karlaTip: string;
+  description: string;
+  icon: string;
+  seedsReward: number;
+  suggestedTime?: string;
+  isCompleted?: boolean;
+}
+
+export interface FamilyGarden {
+  goldenSeeds: number;
+  natureMomentsCount: number;
+  completedMissionIds: string[];
+}
+
+export interface MoodCheckin {
+  id: string;
+  mood: 'happy' | 'calm' | 'excited' | 'tired' | 'curious';
+  label: string;
+  emoji: string;
+  timestamp: string;
 }
 
 export interface AppSettings {

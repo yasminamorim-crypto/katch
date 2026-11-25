@@ -11,9 +11,14 @@ import {
   RefreshCw,
   School,
   Home,
+  X,
 } from 'lucide-react';
 
-export const MapSafetyScreen: React.FC = () => {
+interface MapSafetyScreenProps {
+  onClose?: () => void;
+}
+
+export const MapSafetyScreen: React.FC<MapSafetyScreenProps> = ({ onClose }) => {
   const {
     activeChild,
     childrenProfiles,
@@ -21,9 +26,18 @@ export const MapSafetyScreen: React.FC = () => {
     simulateQuickAlert,
     showToast,
     settings,
+    setIsMapModalOpen,
   } = useApp();
 
   const [isSimulatingGps, setIsSimulatingGps] = useState(false);
+
+  const handleClose = () => {
+    if (onClose) {
+      onClose();
+    } else {
+      setIsMapModalOpen(false);
+    }
+  };
 
   const handleSimulateCheckin = () => {
     setIsSimulatingGps(true);
@@ -45,7 +59,7 @@ export const MapSafetyScreen: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-katch-cream pb-24">
+    <div className="flex flex-col min-h-screen bg-katch-cream pb-24 animate-fade-in">
       {/* Top Header */}
       <div className="bg-white border-b border-katch-sand px-5 pt-5 pb-3">
         <div className="flex items-center justify-between">
@@ -64,8 +78,18 @@ export const MapSafetyScreen: React.FC = () => {
             </p>
           </div>
 
-          <div className="w-11 h-11 rounded-2xl bg-katch-gold/30 border border-katch-gold flex items-center justify-center shrink-0">
-            <KarlaMascot variant="shield" size={40} animate={false} />
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-katch-gold/30 border border-katch-gold flex items-center justify-center shrink-0">
+              <KarlaMascot variant="shield" size={36} animate={false} />
+            </div>
+
+            <button
+              onClick={handleClose}
+              className="w-9 h-9 rounded-full bg-katch-cream hover:bg-katch-sand text-katch-brown flex items-center justify-center transition-colors tap-effect"
+              title="Fechar mapa"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
         </div>
 
@@ -144,9 +168,8 @@ export const MapSafetyScreen: React.FC = () => {
             </span>
           </div>
 
-          {/* Active Child GPS Pin (Simulated live location) */}
+          {/* Active Child GPS Pin */}
           <div className="absolute top-[38%] right-[32%] flex flex-col items-center z-10">
-            {/* Live radar ring */}
             <div className="relative">
               <div className="absolute -inset-2 bg-emerald-500/30 rounded-full animate-ping" />
               <div className="relative w-11 h-11 rounded-2xl p-0.5 bg-white shadow-lg border-2 border-emerald-600 flex items-center justify-center">
@@ -190,7 +213,7 @@ export const MapSafetyScreen: React.FC = () => {
         </div>
 
         {/* Child Safety Card */}
-        <div className="bg-white rounded-3xl p-4 shadow-soft border border-katch-sand">
+        <div className="bg-white rounded-3xl p-5 shadow-soft border border-katch-sand">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2.5">
               <div className="w-10 h-10 rounded-2xl bg-katch-forest-light text-katch-forest flex items-center justify-center border border-katch-forest/20">
@@ -235,7 +258,7 @@ export const MapSafetyScreen: React.FC = () => {
         </div>
 
         {/* Check-ins Timeline Card */}
-        <div className="bg-white rounded-3xl p-4 shadow-soft border border-katch-sand">
+        <div className="bg-white rounded-3xl p-5 shadow-soft border border-katch-sand">
           <div className="flex items-center justify-between mb-3">
             <h4 className="font-extrabold text-xs text-katch-brown uppercase tracking-wider flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-katch-gold" />
