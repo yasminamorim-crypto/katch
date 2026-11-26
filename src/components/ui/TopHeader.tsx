@@ -17,9 +17,9 @@ export const TopHeader: React.FC = () => {
     <header className="sticky top-0 z-30 bg-katch-cream/90 backdrop-blur-md border-b border-katch-sand/60 px-4 py-2.5">
       <div className="flex items-center justify-between">
         {/* Brand & Karla */}
-        <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-full bg-katch-gold/30 border border-katch-gold/60 flex items-center justify-center overflow-hidden shrink-0">
-            <KarlaMascot variant="peeking" size={32} animate={false} />
+        <div className="flex items-center gap-2.5">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-b from-amber-100 to-amber-200/60 border border-katch-gold/60 flex items-center justify-center overflow-hidden shrink-0 p-0.5 shadow-xs">
+            <KarlaMascot variant="peeking" size={36} animate={false} />
           </div>
           <div>
             <div className="flex items-center gap-1.5">

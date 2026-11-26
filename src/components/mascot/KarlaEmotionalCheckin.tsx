@@ -38,8 +38,8 @@ export const KarlaEmotionalCheckin: React.FC = () => {
           className="group relative flex items-center gap-2 bg-white/95 hover:bg-amber-50 text-katch-brown pl-2 pr-3.5 py-1.5 rounded-full border border-katch-sand shadow-soft-md transition-all duration-300 tap-effect hover:shadow-soft-lg hover:border-katch-gold"
           title="Fazer um check-in com a Karla"
         >
-          <div className="w-8 h-8 rounded-full bg-katch-gold/30 border border-katch-gold/50 flex items-center justify-center overflow-hidden">
-            <KarlaMascot variant="peeking" size={28} animate={false} />
+          <div className="w-9 h-9 rounded-full bg-katch-gold/30 border border-katch-gold/50 flex items-center justify-center overflow-hidden p-0.5">
+            <KarlaMascot variant="support" size={30} animate={false} />
           </div>
           <span className="text-xs font-black text-katch-brown group-hover:text-katch-forest transition-colors">
             Falar com Karla
@@ -62,8 +62,8 @@ export const KarlaEmotionalCheckin: React.FC = () => {
 
             {/* Karla Header */}
             <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-katch-gold-light border border-katch-gold flex items-center justify-center mb-2">
-                <KarlaMascot variant={selectedMood ? 'heart' : 'welcome'} size={50} />
+              <div className="w-20 h-20 rounded-2xl bg-katch-gold-light border border-katch-gold flex items-center justify-center mb-2 p-1.5 shadow-xs">
+                <KarlaMascot variant={selectedMood ? 'heart' : 'support'} size={70} />
               </div>
               <h3 className="text-lg font-black text-katch-brown font-display">
                 Check-in com a Karla

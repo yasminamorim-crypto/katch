@@ -95,8 +95,8 @@ export const KarlaHelpDrawer: React.FC = () => {
         {/* Drawer Header */}
         <div className="bg-white/80 border-b border-katch-sand px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-katch-gold/30 flex items-center justify-center overflow-hidden border border-katch-gold">
-              <KarlaMascot variant="heart" size={40} animate={false} />
+            <div className="w-12 h-12 rounded-2xl bg-katch-gold/30 flex items-center justify-center overflow-hidden border border-katch-gold p-1 shadow-xs">
+              <KarlaMascot variant="support" size={42} animate={false} />
             </div>
             <div>
               <div className="flex items-center gap-1.5">
@@ -129,8 +129,8 @@ export const KarlaHelpDrawer: React.FC = () => {
                 className={`flex gap-2.5 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {msg.sender === 'karla' && (
-                  <div className="w-7 h-7 rounded-full bg-katch-gold/40 border border-katch-gold/60 flex items-center justify-center shrink-0 mt-1">
-                    <KarlaMascot variant="welcome" size={24} animate={false} />
+                  <div className="w-8 h-8 rounded-full bg-katch-gold/40 border border-katch-gold/60 flex items-center justify-center shrink-0 mt-1 overflow-hidden p-0.5">
+                    <KarlaMascot variant="support" size={26} animate={false} />
                   </div>
                 )}
                 <div

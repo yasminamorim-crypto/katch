@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import KarlaCompanion from '../components/mascot/KarlaCompanion';
+import KarlaMascot from '../components/mascot/KarlaMascot';
 import {
   Shield,
   HelpCircle,
@@ -322,8 +323,10 @@ export const SettingsScreen: React.FC = () => {
               onClick={() => setIsKarlaHelpOpen(true)}
               className="w-full p-3 bg-katch-cream hover:bg-amber-50 rounded-2xl border border-katch-sand flex items-center justify-between text-left transition-all tap-effect"
             >
-              <div className="flex items-center gap-2">
-                <span className="text-lg">🦉</span>
+              <div className="flex items-center gap-2.5">
+                <div className="w-6 h-6 rounded-lg bg-katch-gold/30 flex items-center justify-center overflow-hidden p-0.5">
+                  <KarlaMascot variant="support" size={22} animate={false} />
+                </div>
                 <span className="text-xs font-extrabold text-katch-brown">Falar com a Karla</span>
               </div>
               <ChevronRight className="w-4 h-4 text-katch-brown-soft" />

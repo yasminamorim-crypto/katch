@@ -14,7 +14,7 @@ import KarlaHelpDrawer from './components/ui/KarlaHelpDrawer';
 import ToastContainer from './components/ui/ToastContainer';
 import KarlaEmotionalCheckin from './components/mascot/KarlaEmotionalCheckin';
 import KarlaMascot from './components/mascot/KarlaMascot';
-import { Sparkles, Heart, Leaf } from 'lucide-react';
+import { Sparkles, Leaf } from 'lucide-react';
 
 export const AppContent: React.FC = () => {
   const { currentScreen, activeTab, role, isMapModalOpen, setIsMapModalOpen } = useApp();
@@ -106,15 +106,15 @@ export const AppContent: React.FC = () => {
 
       <div className="hidden lg:flex fixed right-10 bottom-12 flex-col items-end gap-3 max-w-xs select-none pointer-events-none">
         <div className="bg-white/80 backdrop-blur-md px-4 py-3 rounded-2xl border border-katch-sand shadow-soft flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-katch-forest-light flex items-center justify-center text-katch-forest">
-            <Heart className="w-4 h-4" />
+          <div className="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center">
+            <KarlaMascot variant="app-icon" size={40} animate={false} />
           </div>
           <div className="text-right">
             <span className="block text-xs font-black text-katch-brown">
-              Mascote Karla 🦉
+              Katch App Oficial 🦉
             </span>
             <span className="text-[10px] font-bold text-katch-forest">
-              Modo Exploradora Ativo
+              Mascote Karla Ativa
             </span>
           </div>
         </div>
